@@ -23,12 +23,12 @@
 	<parent>
 		<groupId>com.journaltech</groupId>
 		<artifactId>pluto</artifactId>
-		<version>3.1.4-jakarta-SNAPSHOT</version>
+		<version>3.1.4-jakarta</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>portlet-api</artifactId>
-	<version>3.0.2-jakarta-SNAPSHOT</version>
+	<version>3.0.2-jakarta</version>
 	<packaging>bundle</packaging>
 	<name>Jakarta Portlet API V3.0</name>
 	<description>The Jakarta Portlet API version 3.0 - forked from JSR-362 and migrated to Jakarta EE.</description>
@@ -316,7 +316,7 @@
 					<plugin>
 						<groupId>com.github.searls</groupId>
 						<artifactId>jasmine-maven-plugin</artifactId>
-						<version>1.3.1.4-jakarta-SNAPSHOT</version>
+						<version>1.3.1.4-jakarta</version>
 						<executions>
 							<execution>
 								<goals>

@@ -22,7 +22,7 @@
 	<parent>
 		<groupId>com.journaltech</groupId>
 		<artifactId>pluto</artifactId>
-		<version>3.1.4-jakarta-SNAPSHOT</version>
+		<version>3.1.4-jakarta</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 	<artifactId>pluto-taglib</artifactId>
@@ -33,7 +33,7 @@
 		<dependency>
 			<groupId>com.journaltech</groupId>
 			<artifactId>portlet-api</artifactId>
-			<version>3.0.2-jakarta-SNAPSHOT</version>
+			<version>3.0.2-jakarta</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
