@@ -18,13 +18,13 @@ package org.apache.pluto.driver.tags;
 
 import java.io.IOException;
 
-import javax.portlet.WindowState;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.tagext.BodyTagSupport;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.portlet.WindowState;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.tagext.BodyTagSupport;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,7 +32,8 @@ import org.apache.pluto.driver.AttributeKeys;
 import org.apache.pluto.driver.config.DriverConfiguration;
 import org.apache.pluto.driver.core.PortalRequestContext;
 import org.apache.pluto.driver.url.PortalURL;
-import org.apache.taglibs.standard.lang.support.ExpressionEvaluatorManager;
+import jakarta.el.ExpressionFactory;
+import jakarta.servlet.jsp.JspFactory;
 
 /**
  * The tag is used to render a portlet mode anchor specified by the portlet ID and mode.
@@ -143,8 +144,11 @@ public class PortletWindowStateAnchorTag extends BodyTagSupport {
      * @throws JspException  if an error occurs.
      */
     private void evaluatePortletId() throws JspException {
-        Object obj = ExpressionEvaluatorManager.evaluate(
-                "portletId", portletId, String.class, this, pageContext);
+        ExpressionFactory factory = JspFactory.getDefaultFactory()
+                .getJspApplicationContext(pageContext.getServletContext())
+                .getExpressionFactory();
+        Object obj = factory.createValueExpression(pageContext.getELContext(), portletId, String.class)
+                .getValue(pageContext.getELContext());
         if (LOG.isTraceEnabled()) {
             LOG.debug("Evaluated portletId to: " + obj);
         }

@@ -19,10 +19,10 @@
 
 package org.apache.pluto.container.bean.processor.fixtures.header;
 
-import javax.activity.InvalidActivityException;
-import javax.portlet.HeaderRequest;
-import javax.portlet.HeaderResponse;
-import javax.portlet.annotations.HeaderMethod;
+import java.rmi.RemoteException;
+import jakarta.portlet.HeaderRequest;
+import jakarta.portlet.HeaderResponse;
+import jakarta.portlet.annotations.HeaderMethod;
 
 import org.apache.pluto.container.bean.processor.fixtures.InvocationResults;
 
@@ -59,7 +59,7 @@ public class Header2 {
    
    // invalid signature, bad exception
    @HeaderMethod(portletNames="portlet8")
-   public String header8(HeaderRequest req, HeaderResponse resp) throws InvalidActivityException {
+   public String header8(HeaderRequest req, HeaderResponse resp) throws RemoteException {
       meths.addMethod(this.getClass().getSimpleName() + "#header8");
       return null;
    }
